@@ -1,4 +1,9 @@
-import { createApp } from 'vue';
-import App from './App.vue';
+import { createApp } from "vue";
+import App from "./App.vue";
+import { ApplicationConfig } from "@/models/application-config.model";
 
-createApp(App).mount('#app');
+const config = (await (window as any).appConfig.get()) as ApplicationConfig;
+
+const app = createApp(App);
+app.provide("appConfig", config);
+app.mount("#app");

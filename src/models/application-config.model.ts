@@ -21,10 +21,17 @@ export class ApplicationConfig {
     return found;
   }
 
+  getDefaultInstance(): ServerInstance {
+    this.instances.sort((a, b) => a.lastUsed.getTime() - b.lastUsed.getTime());
+    this.instances[0].lastUsed = new Date();
+    return this.instances[0];
+  }
+
   removeInstance(id: string): ServerInstance {
     const found = this.getInstance(id);
     const index = this.instances.indexOf(found);
     this.instances.splice(index, 1);
+    this.lastUpdated = new Date();
     return found;
   }
 
@@ -42,5 +49,18 @@ export class ApplicationConfig {
 
     this.lastUpdated = new Date();
     return newInstance;
+  }
+
+  toJson() {
+    return {
+      lastUpdated: this.lastUpdated,
+      instances: this.instances,
+    };
+  }
+
+  fromJson(json: any): ApplicationConfig {
+    this.instances = json.instances;
+    this.lastUpdated = json.lastUpdated;
+    return this;
   }
 }
