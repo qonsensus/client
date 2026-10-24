@@ -1,9 +1,12 @@
 import { createApp } from "vue";
 import App from "./App.vue";
-import { ApplicationConfig } from "@/models/application-config.model";
+import { createRouter, createWebHistory } from "vue-router";
+import { routes } from "vue-router/auto-routes";
 
-const config = (await (window as any).appConfig.get()) as ApplicationConfig;
+const router = createRouter({
+  history: createWebHistory(),
+  routes,
+});
 
 const app = createApp(App);
-app.provide("appConfig", config);
-app.mount("#app");
+app.use(router).mount("#app");
