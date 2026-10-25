@@ -1,5 +1,6 @@
 export interface ServerInstance {
   id: string;
+  name: string;
   url: string;
   lastUsed: Date;
   createdAt: Date;

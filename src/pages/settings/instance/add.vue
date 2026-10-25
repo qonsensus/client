@@ -35,19 +35,19 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from '@/components/ui/card';
-import { useForm, Field as VeeField } from 'vee-validate';
-import { Field, FieldError, FieldLabel } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
-import { string, z } from 'zod';
-import { toTypedSchema } from '@vee-validate/zod';
-import { Button } from '@/components/ui/button';
-import { Plus } from '@lucide/vue';
-import { ApplicationConfig } from '@/models/application-config.model';
-import { useAppConfigEditor } from '@/services/app-config-editor';
-import { useRouter } from 'vue-router';
+} from "@/components/ui/card";
+import { useForm, Field as VeeField } from "vee-validate";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { string, z } from "zod";
+import { toTypedSchema } from "@vee-validate/zod";
+import { Button } from "@/components/ui/button";
+import { Plus } from "@lucide/vue";
+import { useRouter } from "vue-router";
+import { useAppConfigStore } from "@/stores/app-config";
 
 const router = useRouter();
+const appConfigStore = useAppConfigStore();
 
 const schema = z.object({
   instanceUrl: string().url(),
@@ -56,17 +56,12 @@ const schema = z.object({
 const { handleSubmit } = useForm({
   validationSchema: toTypedSchema(schema),
   initialValues: {
-    instanceUrl: '',
+    instanceUrl: "",
   },
 });
 
 const onSubmit = handleSubmit(async (values) => {
-  const appConfig = (await (
-    window as any
-  ).appConfig.get()) as ApplicationConfig;
-  const configEditor = useAppConfigEditor(appConfig);
-  configEditor.addInstance(values.instanceUrl);
-  await (window as any).appConfig.set(appConfig);
-  router.push('/home/friends');
+  await appConfigStore.addInstance(values.instanceUrl);
+  router.push("/home/friends");
 });
 </script>
