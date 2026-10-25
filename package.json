@@ -18,7 +18,8 @@
     "release": "electron-forge release",
     "lint": "oxlint && oxfmt --check",
     "lint:fix": "oxlint --fix && oxfmt --write",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "schemas:dev": "npx openapi-typescript http://localhost:3000/swagger/json -o ./src/models/backend-schemas.model.ts --enum --root-types --root-types-no-schema-prefix"
   },
   "devDependencies": {
     "@electron-forge/cli": "^8.0.1",
