@@ -1,15 +1,14 @@
-import { defineStore } from 'pinia';
+import { defineStore } from "pinia";
 import {
   ApplicationConfig,
   ServerInstance,
-} from '@/models/application-config.model';
-import { ref } from 'vue';
-import { v4 } from 'uuid';
-import { string } from 'zod';
-import { InstanceDataDto } from '@/models/backend-schemas.model';
-import * as url from 'node:url';
+} from "@/models/application-config.model";
+import { ref } from "vue";
+import { string } from "zod";
+import { InstanceDataDto } from "@/models/backend-schemas.model";
+import * as url from "node:url";
 
-export const useAppConfigStore = defineStore('AppConfigStore', () => {
+export const useAppConfigStore = defineStore("AppConfigStore", () => {
   const appConfig = ref<ApplicationConfig>();
 
   async function load() {
