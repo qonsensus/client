@@ -1,7 +1,7 @@
-import { createApp } from "vue";
-import App from "./App.vue";
-import { createRouter, createWebHistory } from "vue-router";
-import { routes } from "vue-router/auto-routes";
+import { createApp } from 'vue';
+import App from './App.vue';
+import { createRouter, createWebHistory } from 'vue-router';
+import { routes } from 'vue-router/auto-routes';
 
 const router = createRouter({
   history: createWebHistory(),
@@ -9,4 +9,4 @@ const router = createRouter({
 });
 
 const app = createApp(App);
-app.use(router).mount("#app");
+app.use(router).mount('#app');

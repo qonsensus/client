@@ -14,15 +14,13 @@ import type {
   ParamValueZeroOrMore,
   ParamValueZeroOrOne,
 } from 'vue-router'
-import type {
-  _ExtractParamParserType,
-} from 'vue-router/experimental'
+import type { _ExtractParamParserType } from 'vue-router/experimental';
 
 declare module 'vue-router' {
   interface TypesConfig {
-    _ParamParsers: {}
-    RouteNamedMap: import('vue-router/auto-routes').RouteNamedMap
-    _RouteFileInfoMap: import('vue-router/auto-routes')._RouteFileInfoMap
+    _ParamParsers: {};
+    RouteNamedMap: import('vue-router/auto-routes').RouteNamedMap;
+    _RouteFileInfoMap: import('vue-router/auto-routes')._RouteFileInfoMap;
   }
 }
 
@@ -36,8 +34,22 @@ declare module 'vue-router/auto-routes' {
       '/',
       Record<never, never>,
       Record<never, never>,
-      | never
-    >,
+      never
+    >;
+    '/home/friends': RouteRecordInfo<
+      '/home/friends',
+      '/home/friends',
+      Record<never, never>,
+      Record<never, never>,
+      never
+    >;
+    '/settings/instance/add': RouteRecordInfo<
+      '/settings/instance/add',
+      '/settings/instance/add',
+      Record<never, never>,
+      Record<never, never>,
+      never
+    >;
   }
 
   /**
@@ -52,13 +64,20 @@ declare module 'vue-router/auto-routes' {
    */
   export interface _RouteFileInfoMap {
     'src/pages/index.vue': {
-      routes:
-        | '/'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
+      routes: '/';
+      views: never;
+      pathParamNames: never;
+    };
+    'src/pages/home/friends.vue': {
+      routes: '/home/friends';
+      views: never;
+      pathParamNames: never;
+    };
+    'src/pages/settings/instance/add.vue': {
+      routes: '/settings/instance/add';
+      views: never;
+      pathParamNames: never;
+    };
   }
 
   /**
@@ -70,7 +89,7 @@ declare module 'vue-router/auto-routes' {
   export type _RouteNamesForFilePath<FilePath extends string> =
     _RouteFileInfoMap extends Record<FilePath, infer Info>
       ? Info['routes']
-      : keyof RouteNamedMap
+      : keyof RouteNamedMap;
 }
 
-export {}
+export {};
