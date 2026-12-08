@@ -1,24 +1,24 @@
 <template>
   <div class="w-full h-full flex flex-col items-center justify-center">
-    <form @submit="onSubmit" class="w-4/5 xl:w-2/5 2xl:w-2/8">
-      <Card class="w-full">
-        <CardHeader>
-          <CardTitle>Add instance</CardTitle>
-          <CardDescription>Connect to a new Qonsensus instance</CardDescription>
-        </CardHeader>
-        <CardContent class="flex flex-col gap-4">
+    <Card class="w-4/5 xl:w-2/5 2xl:w-2/8">
+      <CardHeader>
+        <CardTitle>Add instance</CardTitle>
+        <CardDescription>Connect to a new Qonsensus instance</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form
+          class="flex flex-col gap-4"
+          @submit="onSubmit"
+          id="instance-add-form"
+        >
           <VeeField v-slot="{ componentField, errors }" name="fullUrl">
             <Field :data-invalid="!!errors.length">
               <FieldLabel>Instance URL</FieldLabel>
-              <div class="flex gap-2">
-                <Input
-                  id="instanceUrl"
-                  v-bind="componentField"
-                  :aria-invalid="!!errors.length"
-                  @keydown.enter.stop.prevent="fetchInstanceData()"
-                />
-                <Button>Connect</Button>
-              </div>
+              <Input
+                id="fullUrl-input"
+                v-bind="componentField"
+                :aria-invalid="!!errors.length"
+              />
               <FieldError v-if="errors.length" :errors="errors" />
             </Field>
           </VeeField>
@@ -26,8 +26,8 @@
             <Field :data-invalid="!!errors.length">
               <FieldLabel>ID</FieldLabel>
               <Input
+                id="id-input"
                 disabled
-                id="instanceUrl"
                 v-bind="componentField"
                 :aria-invalid="!!errors.length"
               />
@@ -38,20 +38,22 @@
             <Field :data-invalid="!!errors.length">
               <FieldLabel>Name</FieldLabel>
               <Input
+                id="name-input"
                 disabled
-                id="instanceUrl"
                 v-bind="componentField"
                 :aria-invalid="!!errors.length"
               />
               <FieldError v-if="errors.length" :errors="errors" />
             </Field>
           </VeeField>
-        </CardContent>
-        <CardFooter class="w-full flex justify-end">
-          <Button type="submit">Add Instance <Plus /></Button>
-        </CardFooter>
-      </Card>
-    </form>
+        </form>
+      </CardContent>
+      <CardFooter class="w-full flex justify-end">
+        <Button type="submit" form="instance-add-form"
+          >Add Instance <Plus
+        /></Button>
+      </CardFooter>
+    </Card>
   </div>
 </template>
 
@@ -75,6 +77,7 @@ import { useRouter } from "vue-router";
 import { useAppConfigStore } from "@/stores/app-config";
 import { InstanceDataDto } from "@/models/backend-schemas.model";
 import { useInstance } from "@/services/instance";
+import { watchDebounced } from "@vueuse/core";
 
 const router = useRouter();
 const appConfigStore = useAppConfigStore();
@@ -94,17 +97,21 @@ const form = useForm({
 });
 
 const onSubmit = form.handleSubmit(async (values) => {
+  console.log(values);
   await appConfigStore.addInstance(values);
   await router.push("/home/friends");
 });
 
-async function fetchInstanceData() {
-  if (!(await form.validateField("fullUrl")).valid) return;
+watchDebounced(() => form.values.fullUrl, fetchInstanceData, { debounce: 750 });
+
+async function fetchInstanceData(newUrl?: string, oldUrl?: string) {
+  if (!(await form.validateField("fullUrl")).valid || newUrl === oldUrl) return;
   try {
     const instanceData = await instanceService.getInstanceData(
       form.values.fullUrl!,
     );
     form.setValues(instanceData);
+    console.log(await form.validate());
     return;
   } catch (e) {
     form.setFieldError("fullUrl", "No instance running on this URL.");

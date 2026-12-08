@@ -6,7 +6,6 @@ import {
 import { ref } from "vue";
 import { string } from "zod";
 import { InstanceDataDto } from "@/models/backend-schemas.model";
-import * as url from "node:url";
 
 export const useAppConfigStore = defineStore("AppConfigStore", () => {
   const appConfig = ref<ApplicationConfig>();
@@ -43,9 +42,9 @@ export const useAppConfigStore = defineStore("AppConfigStore", () => {
     console.log(appConfig.value!.instances.length);
     if (appConfig.value!.instances.length == 0) return undefined;
     appConfig.value!.instances.sort(
-      (a, b) => a.lastUsed.getTime() - b.lastUsed.getTime(),
+      (a, b) => new Date(a.lastUsed).getTime() - new Date(b.lastUsed).getTime(),
     );
-    appConfig.value!.instances[0].lastUsed = new Date();
+    appConfig.value!.instances[0].lastUsed = new Date().toISOString();
     await save();
     return appConfig.value!.instances[0];
   }
@@ -64,14 +63,14 @@ export const useAppConfigStore = defineStore("AppConfigStore", () => {
     instanceData: InstanceDataDto,
   ): Promise<ServerInstance> {
     // validation
-    string().url().parse(url);
+    string().url().parse(instanceData.fullUrl);
 
     const newInstance: ServerInstance = {
       id: instanceData.id,
       name: instanceData.name,
       url: instanceData.fullUrl,
-      createdAt: new Date(),
-      lastUsed: new Date(),
+      createdAt: new Date().toISOString(),
+      lastUsed: new Date().toISOString(),
     };
     appConfig.value!.instances.push(newInstance);
 
