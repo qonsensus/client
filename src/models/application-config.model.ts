@@ -8,5 +8,6 @@ export interface ServerInstance {
 
 export interface ApplicationConfig {
   lastUpdated: number;
+  authToken: string;
   instances: ServerInstance[];
 }

@@ -1,10 +1,10 @@
-import { app, ipcMain } from 'electron';
-import path from 'node:path';
-import * as fs from 'node:fs';
-import { ApplicationConfig } from '@/models/application-config.model';
+import { app, ipcMain } from "electron";
+import path from "node:path";
+import * as fs from "node:fs";
+import { ApplicationConfig } from "@/models/application-config.model";
 
 export function registerAppConfigFileIpc() {
-  const filePath = path.join(app.getPath('userData'), 'config.json');
+  const filePath = path.join(app.getPath("userData"), "config.json");
 
   function create(): ApplicationConfig {
     const config: ApplicationConfig = {
@@ -21,7 +21,7 @@ export function registerAppConfigFileIpc() {
   function load(): ApplicationConfig {
     const exist = fs.existsSync(filePath);
     if (!exist) return create();
-    const jsonString = fs.readFileSync(filePath, 'utf8');
+    const jsonString = fs.readFileSync(filePath, "utf8");
     const jsonData = JSON.parse(jsonString);
     return {
       lastUpdated: jsonData.lastUpdated,
@@ -37,6 +37,6 @@ export function registerAppConfigFileIpc() {
     return config!;
   }
 
-  ipcMain.handle('config:get', () => load());
-  ipcMain.handle('config:set', (_event, data: ApplicationConfig) => save(data));
+  ipcMain.handle("config:get", () => load());
+  ipcMain.handle("config:set", (_event, data: ApplicationConfig) => save(data));
 }

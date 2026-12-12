@@ -1,13 +1,13 @@
-import { defineStore } from 'pinia';
+import { defineStore } from "pinia";
 import {
   ApplicationConfig,
   ServerInstance,
-} from '@/models/application-config.model';
-import { string } from 'zod';
-import { InstanceDataDto } from '@/models/backend-schemas.model';
-import { IpcWindow } from '@/preload';
+} from "@/models/application-config.model";
+import { string } from "zod";
+import { InstanceDataDto } from "@/models/backend-schemas.model";
+import { IpcWindow } from "@/preload";
 
-export const useAppConfigStore = defineStore('AppConfigStore', () => {
+export const useAppConfigStore = defineStore("AppConfigStore", () => {
   async function get() {
     return await (window as unknown as IpcWindow).appConfig.get();
   }
@@ -48,7 +48,7 @@ export const useAppConfigStore = defineStore('AppConfigStore', () => {
     instanceData: InstanceDataDto,
   ): Promise<ServerInstance> {
     if (await getInstance(instanceData.id))
-      throw new Error('Instance already registered.');
+      throw new Error("Instance already registered.");
     const appConfig = await get();
     // validation
     string().url().parse(instanceData.fullUrl);

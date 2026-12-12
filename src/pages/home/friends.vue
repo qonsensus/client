@@ -5,9 +5,9 @@
 </template>
 
 <script setup lang="ts">
-import { ApplicationConfig } from '@/models/application-config.model';
-import { onMounted, ref } from 'vue';
-import { useAppConfigStore } from '@/stores/app-config';
+import { ApplicationConfig } from "@/models/application-config.model";
+import { onMounted, ref } from "vue";
+import { useAppConfigStore } from "@/stores/app-config";
 
 const appConfigStore = useAppConfigStore();
 

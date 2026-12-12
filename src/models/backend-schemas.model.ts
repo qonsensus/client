@@ -27,7 +27,7 @@ export interface components {
     FinishRegistrationResponseDto: {
       success: boolean;
       message: string;
-      authPackage: components['schemas']['AuthPackage'];
+      authPackage: components["schemas"]["AuthPackage"];
     };
     InstanceDataDto: {
       id: string;
@@ -45,12 +45,12 @@ export interface components {
   pathItems: never;
 }
 export type StartRegistrationDto =
-  components['schemas']['StartRegistrationDto'];
+  components["schemas"]["StartRegistrationDto"];
 export type StartRegistrationResponseDto =
-  components['schemas']['StartRegistrationResponseDto'];
+  components["schemas"]["StartRegistrationResponseDto"];
 export type FinishRegistrationDto =
-  components['schemas']['FinishRegistrationDto'];
-export type AuthPackage = components['schemas']['AuthPackage'];
+  components["schemas"]["FinishRegistrationDto"];
+export type AuthPackage = components["schemas"]["AuthPackage"];
 export type FinishRegistrationResponseDto =
-  components['schemas']['FinishRegistrationResponseDto'];
-export type InstanceDataDto = components['schemas']['InstanceDataDto'];
+  components["schemas"]["FinishRegistrationResponseDto"];
+export type InstanceDataDto = components["schemas"]["InstanceDataDto"];
