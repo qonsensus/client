@@ -4,7 +4,4 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import { Button } from '@/components/ui/button';
-import { ArrowUpIcon } from '@lucide/vue';
-</script>
+<script setup lang="ts"></script>
