@@ -3,6 +3,17 @@ import path from "node:path";
 import started from "electron-squirrel-startup";
 import { registerAppConfigFileIpc } from "@/ipc/app-config-file";
 
+process.on("uncaughtException", (error) => {
+  console.error("[uncaughtException]", error);
+  console.error(error.stack);
+});
+
+process.on("unhandledRejection", (reason) => {
+  console.error("[unhandledRejection]", reason);
+});
+
+console.log("[Main] Main process starting");
+
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
   app.quit();

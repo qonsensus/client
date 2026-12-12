@@ -10,7 +10,7 @@
     "name": "skostadinov0141",
     "email": "simeon.kostadinov0141@gmail.com"
   },
-  "main": ".vite/buld/main.cjs",
+  "main": ".vite/build/main.cjs",
   "scripts": {
     "start": "electron-forge start",
     "package": "electron-forge package",
