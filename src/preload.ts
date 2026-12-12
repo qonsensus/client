@@ -5,6 +5,13 @@
 import { contextBridge, ipcRenderer } from 'electron';
 import { ApplicationConfig } from '@/models/application-config.model';
 
+export type IpcWindow = Window & {
+  appConfig: {
+    get: () => Promise<ApplicationConfig>;
+    set: (data: ApplicationConfig) => Promise<ApplicationConfig>;
+  };
+};
+
 contextBridge.exposeInMainWorld('appConfig', {
   get: () => ipcRenderer.invoke('config:get'),
   set: (data: ApplicationConfig) => ipcRenderer.invoke('config:set', data),

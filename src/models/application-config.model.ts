@@ -2,11 +2,11 @@ export interface ServerInstance {
   id: string;
   name: string;
   url: string;
-  lastUsed: string;
-  createdAt: string;
+  lastUsed: number;
+  createdAt: number;
 }
 
 export interface ApplicationConfig {
-  lastUpdated: Date;
+  lastUpdated: number;
   instances: ServerInstance[];
 }

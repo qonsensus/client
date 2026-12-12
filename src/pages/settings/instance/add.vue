@@ -65,19 +65,19 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { useForm, Field as VeeField } from "vee-validate";
-import { Field, FieldError, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { boolean, number, string, z } from "zod";
-import { toTypedSchema } from "@vee-validate/zod";
-import { Button } from "@/components/ui/button";
-import { Plus } from "@lucide/vue";
-import { useRouter } from "vue-router";
-import { useAppConfigStore } from "@/stores/app-config";
-import { InstanceDataDto } from "@/models/backend-schemas.model";
-import { useInstance } from "@/services/instance";
-import { watchDebounced } from "@vueuse/core";
+} from '@/components/ui/card';
+import { useForm, Field as VeeField } from 'vee-validate';
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { boolean, number, string, z } from 'zod';
+import { toTypedSchema } from '@vee-validate/zod';
+import { Button } from '@/components/ui/button';
+import { Plus } from '@lucide/vue';
+import { useRouter } from 'vue-router';
+import { useAppConfigStore } from '@/stores/app-config';
+import { InstanceDataDto } from '@/models/backend-schemas.model';
+import { useInstance } from '@/services/instance';
+import { watchDebounced } from '@vueuse/core';
 
 const router = useRouter();
 const appConfigStore = useAppConfigStore();
@@ -97,24 +97,27 @@ const form = useForm({
 });
 
 const onSubmit = form.handleSubmit(async (values) => {
-  console.log(values);
-  await appConfigStore.addInstance(values);
-  await router.push("/home/friends");
+  await appConfigStore
+    .addInstance(values)
+    .then(() => router.push('/home/friends'))
+    .catch((error) => {
+      form.setFieldError('fullUrl', error);
+      return;
+    });
 });
 
 watchDebounced(() => form.values.fullUrl, fetchInstanceData, { debounce: 750 });
 
 async function fetchInstanceData(newUrl?: string, oldUrl?: string) {
-  if (!(await form.validateField("fullUrl")).valid || newUrl === oldUrl) return;
+  if (!(await form.validateField('fullUrl')).valid || newUrl === oldUrl) return;
   try {
     const instanceData = await instanceService.getInstanceData(
       form.values.fullUrl!,
     );
     form.setValues(instanceData);
-    console.log(await form.validate());
     return;
-  } catch (e) {
-    form.setFieldError("fullUrl", "No instance running on this URL.");
+  } catch {
+    form.setFieldError('fullUrl', 'No instance running on this URL.');
     return;
   }
 }
