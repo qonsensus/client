@@ -45,6 +45,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/register/': RouteRecordInfo<
+      '/register/',
+      '/register',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/settings/instance/add': RouteRecordInfo<
       '/settings/instance/add',
       '/settings/instance/add',
@@ -76,6 +83,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/home/friends.vue': {
       routes:
         | '/home/friends'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/register/index.vue': {
+      routes:
+        | '/register/'
       views:
         | never
       pathParamNames:
