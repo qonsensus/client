@@ -76,12 +76,12 @@ import { Plus } from "@lucide/vue";
 import { useRouter } from "vue-router";
 import { useAppConfigStore } from "@/stores/app-config";
 import { InstanceDataDto } from "@/models/backend-schemas.model";
-import { useInstance } from "@/services/instance";
+import { useInstanceService } from "@/services/instance";
 import { watchDebounced } from "@vueuse/core";
 
 const router = useRouter();
 const appConfigStore = useAppConfigStore();
-const instanceService = useInstance();
+const instanceService = useInstanceService();
 
 const schema = z.object({
   name: string(),

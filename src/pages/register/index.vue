@@ -1,6 +1,6 @@
 <template>
   <div class="h-screen w-full flex flex-col items-center justify-center">
-    <Card class="w-1/5">
+    <Card class="w-5/6 xl:w-3/6 2xl:w-1/4">
       <CardHeader>
         <CardTitle> Register </CardTitle>
         <CardDescription> Join Qonsensus today! </CardDescription>
@@ -31,6 +31,7 @@
               <FieldLabel class="-mb-1">Password</FieldLabel>
               <Input
                 id="registrationRequest-input"
+                type="password"
                 v-bind="componentField"
                 :aria-invalid="!!errors.length"
               />
@@ -39,7 +40,11 @@
           </VeeField>
         </form>
       </CardContent>
-      <CardFooter>
+      <CardFooter class="flex flex-col gap-3">
+        <div class="flex items-center text-muted-foreground text-sm">
+          Already have an account?
+          <Button variant="link" @click="router.push('/login')">Login</Button>
+        </div>
         <Button type="submit" form="registration-form" class="w-full">
           Register
         </Button>
@@ -64,6 +69,10 @@ import { toTypedSchema } from "@vee-validate/zod";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { useAuthService } from "@/services/auth";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
 
 const schema = z.object({
   username: z.string(),
@@ -72,9 +81,9 @@ const schema = z.object({
 
 const form = useForm({ validationSchema: toTypedSchema(schema) });
 
-const onSubmit = form.handleSubmit((values) => {
-  // TODO: create auth service and plug in here.
-  console.log(values);
+const onSubmit = form.handleSubmit(async (values) => {
+  const service = useAuthService();
+  await service.startRegistration(values);
 });
 </script>
 
