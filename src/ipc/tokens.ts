@@ -17,12 +17,13 @@ export function registerTokensIpc() {
     fs.writeFileSync(filePath, json, "utf8");
   }
 
-  ipcMain.handle("token:get", (_event, instanceId: string) => {
+  ipcMain.handle("token:get", async (_event, instanceId: string) => {
     const tokens = loadTokens();
     const encrypted = tokens[instanceId];
     if (!encrypted) return null;
     const buffer = Buffer.from(encrypted, "base64");
-    return safeStorage.decryptStringAsync(buffer);
+    const decrypted = await safeStorage.decryptStringAsync(buffer);
+    return decrypted.result;
   });
 
   ipcMain.handle(

@@ -73,6 +73,7 @@ import { useAppConfigStore } from "@/stores/app-config";
 import { useAuthService } from "@/services/auth";
 import { useRouter } from "vue-router";
 import { IpcWindow } from "@/preload";
+import { useApiClient } from "@/services/api";
 
 const router = useRouter();
 
@@ -92,9 +93,12 @@ const onSubmit = form.handleSubmit(async (values) => {
     appConfigInstance!.id,
     finishResponse.sessionToken,
   );
+  // TODO: remove after testing
   console.log(
     await (window as unknown as IpcWindow).token.get(appConfigInstance!.id),
   );
+  const client = await useApiClient().forDefaultInstance(true);
+  console.log(await client("/test"));
 });
 </script>
 
