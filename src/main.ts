@@ -1,6 +1,7 @@
 import { app, BrowserWindow } from "electron";
 import path from "node:path";
 import started from "electron-squirrel-startup";
+import { registerTokensIpc } from "@/ipc/tokens";
 import { registerAppConfigFileIpc } from "@/ipc/app-config-file";
 
 process.on("uncaughtException", (error) => {
@@ -47,6 +48,7 @@ const createWindow = () => {
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(() => {
   // ipc handlers
+  registerTokensIpc();
   registerAppConfigFileIpc();
 
   createWindow();

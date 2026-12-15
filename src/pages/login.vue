@@ -69,8 +69,10 @@ import { toTypedSchema } from "@vee-validate/zod";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { useAppConfigStore } from "@/stores/app-config";
 import { useAuthService } from "@/services/auth";
 import { useRouter } from "vue-router";
+import { IpcWindow } from "@/preload";
 
 const router = useRouter();
 
@@ -83,7 +85,16 @@ const form = useForm({ validationSchema: toTypedSchema(schema) });
 
 const onSubmit = form.handleSubmit(async (values) => {
   const service = useAuthService();
-  return service.startLogin(values);
+  const finishResponse = await service.startLogin(values);
+  const store = useAppConfigStore();
+  const appConfigInstance = await store.getDefaultInstance();
+  await (window as unknown as IpcWindow).token.set(
+    appConfigInstance!.id,
+    finishResponse.sessionToken,
+  );
+  console.log(
+    await (window as unknown as IpcWindow).token.get(appConfigInstance!.id),
+  );
 });
 </script>
 

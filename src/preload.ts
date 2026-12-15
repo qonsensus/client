@@ -10,9 +10,19 @@ export type IpcWindow = Window & {
     get: () => Promise<ApplicationConfig>;
     set: (data: ApplicationConfig) => Promise<ApplicationConfig>;
   };
+  token: {
+    get: (instanceId: string) => Promise<string | null>;
+    set: (instanceId: string, token: string) => Promise<boolean>;
+  };
 };
 
 contextBridge.exposeInMainWorld("appConfig", {
   get: () => ipcRenderer.invoke("config:get"),
   set: (data: ApplicationConfig) => ipcRenderer.invoke("config:set", data),
+});
+
+contextBridge.exposeInMainWorld("token", {
+  get: (instanceId: string) => ipcRenderer.invoke("token:get", instanceId),
+  set: (instanceId: string, token: string) =>
+    ipcRenderer.invoke("token:set", { instanceId, token }),
 });
