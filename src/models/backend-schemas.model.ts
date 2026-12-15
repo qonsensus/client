@@ -3,6 +3,105 @@
  * Do not make direct changes to the file.
  */
 
+export interface paths {
+  "/": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["AppController_getHello"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/auth/start-registration": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["AuthController_startRegistration"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/auth/finish-registration": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["AuthController_finishRegistration"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/auth/start-login": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["AuthController_startLogin"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/auth/finish-login": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["AuthController_finishLogin"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/instance": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["InstanceController_getInstanceData"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+}
+export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
     StartRegistrationDto: {
@@ -29,6 +128,20 @@ export interface components {
       message: string;
       authPackage: components["schemas"]["AuthPackage"];
     };
+    StartLoginDto: {
+      username: string;
+      startLoginRequest: string;
+    };
+    StartLoginResponseDto: {
+      loginResponse: string;
+    };
+    FinishLoginDto: {
+      username: string;
+      finishLoginRequest: string;
+    };
+    FinishLoginResponseDto: {
+      sessionToken: string;
+    };
     InstanceDataDto: {
       id: string;
       tls: boolean;
@@ -53,4 +166,143 @@ export type FinishRegistrationDto =
 export type AuthPackage = components["schemas"]["AuthPackage"];
 export type FinishRegistrationResponseDto =
   components["schemas"]["FinishRegistrationResponseDto"];
+export type StartLoginDto = components["schemas"]["StartLoginDto"];
+export type StartLoginResponseDto =
+  components["schemas"]["StartLoginResponseDto"];
+export type FinishLoginDto = components["schemas"]["FinishLoginDto"];
+export type FinishLoginResponseDto =
+  components["schemas"]["FinishLoginResponseDto"];
 export type InstanceDataDto = components["schemas"]["InstanceDataDto"];
+export type $defs = Record<string, never>;
+export interface operations {
+  AppController_getHello: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": string;
+        };
+      };
+    };
+  };
+  AuthController_startRegistration: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["StartRegistrationDto"];
+      };
+    };
+    responses: {
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["StartRegistrationResponseDto"];
+        };
+      };
+    };
+  };
+  AuthController_finishRegistration: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["FinishRegistrationDto"];
+      };
+    };
+    responses: {
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["FinishRegistrationResponseDto"];
+        };
+      };
+    };
+  };
+  AuthController_startLogin: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["StartLoginDto"];
+      };
+    };
+    responses: {
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["StartLoginResponseDto"];
+        };
+      };
+    };
+  };
+  AuthController_finishLogin: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["FinishLoginDto"];
+      };
+    };
+    responses: {
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["FinishLoginResponseDto"];
+        };
+      };
+    };
+  };
+  InstanceController_getInstanceData: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["InstanceDataDto"];
+        };
+      };
+    };
+  };
+}

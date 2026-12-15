@@ -2,13 +2,13 @@
   <div class="h-screen w-full flex flex-col items-center justify-center">
     <Card class="w-5/6 xl:w-3/6 2xl:w-1/4">
       <CardHeader>
-        <CardTitle> Register </CardTitle>
-        <CardDescription> Join Qonsensus today! </CardDescription>
+        <CardTitle> Login </CardTitle>
+        <CardDescription> Join your friends on Qonsensus! </CardDescription>
       </CardHeader>
       <CardContent>
         <form
-          id="registration-form"
-          name="registration-form"
+          id="login-form"
+          name="login-form"
           class="flex flex-col gap-4"
           @submit="onSubmit"
         >
@@ -25,12 +25,12 @@
           </VeeField>
           <VeeField
             v-slot="{ componentField, errors }"
-            name="registrationRequest"
+            name="startLoginRequest"
           >
             <Field :data-invalid="!!errors.length">
               <FieldLabel class="-mb-1">Password</FieldLabel>
               <Input
-                id="registrationRequest-input"
+                id="loginRequest-input"
                 type="password"
                 v-bind="componentField"
                 :aria-invalid="!!errors.length"
@@ -42,12 +42,12 @@
       </CardContent>
       <CardFooter class="flex flex-col gap-3">
         <div class="flex items-center text-muted-foreground text-sm">
-          Already have an account?
-          <Button variant="link" @click="router.push('/login')">Login</Button>
+          Dont have an account yet?
+          <Button variant="link" @click="router.push('/register')">
+            Register
+          </Button>
         </div>
-        <Button type="submit" form="registration-form" class="w-full">
-          Register
-        </Button>
+        <Button type="submit" form="login-form" class="w-full"> Login </Button>
       </CardFooter>
     </Card>
   </div>
@@ -64,7 +64,7 @@ import {
 } from "@/components/ui/card";
 import { Field as VeeField, useForm } from "vee-validate";
 import { z } from "zod";
-import { StartRegistrationDto } from "@/models/backend-schemas.model";
+import { StartLoginDto } from "@/models/backend-schemas.model";
 import { toTypedSchema } from "@vee-validate/zod";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -76,14 +76,14 @@ const router = useRouter();
 
 const schema = z.object({
   username: z.string(),
-  registrationRequest: z.string(),
-} satisfies Record<keyof StartRegistrationDto, z.ZodType>);
+  startLoginRequest: z.string(),
+} satisfies Record<keyof StartLoginDto, z.ZodType>);
 
 const form = useForm({ validationSchema: toTypedSchema(schema) });
 
 const onSubmit = form.handleSubmit(async (values) => {
   const service = useAuthService();
-  await service.startRegistration(values);
+  return service.startLogin(values);
 });
 </script>
 

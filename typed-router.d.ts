@@ -45,15 +45,15 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/login/': RouteRecordInfo<
-      '/login/',
+    '/login': RouteRecordInfo<
+      '/login',
       '/login',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/register/': RouteRecordInfo<
-      '/register/',
+    '/register': RouteRecordInfo<
+      '/register',
       '/register',
       Record<never, never>,
       Record<never, never>,
@@ -95,17 +95,17 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
-    'src/pages/login/index.vue': {
+    'src/pages/login.vue': {
       routes:
-        | '/login/'
+        | '/login'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/register/index.vue': {
+    'src/pages/register.vue': {
       routes:
-        | '/register/'
+        | '/register'
       views:
         | never
       pathParamNames:

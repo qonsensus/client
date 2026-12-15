@@ -2,13 +2,13 @@
   <div class="h-screen w-full flex flex-col items-center justify-center">
     <Card class="w-5/6 xl:w-3/6 2xl:w-1/4">
       <CardHeader>
-        <CardTitle> Login </CardTitle>
-        <CardDescription> Join your friends on Qonsensus! </CardDescription>
+        <CardTitle> Register </CardTitle>
+        <CardDescription> Join Qonsensus today! </CardDescription>
       </CardHeader>
       <CardContent>
         <form
-          id="login-form"
-          name="login-form"
+          id="registration-form"
+          name="registration-form"
           class="flex flex-col gap-4"
           @submit="onSubmit"
         >
@@ -23,11 +23,14 @@
               <FieldError v-if="errors.length" :errors="errors" />
             </Field>
           </VeeField>
-          <VeeField v-slot="{ componentField, errors }" name="loginRequest">
+          <VeeField
+            v-slot="{ componentField, errors }"
+            name="registrationRequest"
+          >
             <Field :data-invalid="!!errors.length">
               <FieldLabel class="-mb-1">Password</FieldLabel>
               <Input
-                id="loginRequest-input"
+                id="registrationRequest-input"
                 type="password"
                 v-bind="componentField"
                 :aria-invalid="!!errors.length"
@@ -39,13 +42,11 @@
       </CardContent>
       <CardFooter class="flex flex-col gap-3">
         <div class="flex items-center text-muted-foreground text-sm">
-          Dont have an account yet?
-          <Button variant="link" @click="router.push('/register')">
-            Register
-          </Button>
+          Already have an account?
+          <Button variant="link" @click="router.push('/login')">Login</Button>
         </div>
         <Button type="submit" form="registration-form" class="w-full">
-          Login
+          Register
         </Button>
       </CardFooter>
     </Card>
@@ -82,7 +83,8 @@ const form = useForm({ validationSchema: toTypedSchema(schema) });
 
 const onSubmit = form.handleSubmit(async (values) => {
   const service = useAuthService();
-  return service.startRegistration(values);
+  await service.startRegistration(values);
+  router.push("/login");
 });
 </script>
 
