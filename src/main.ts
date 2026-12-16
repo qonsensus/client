@@ -2,6 +2,7 @@ import { app, BrowserWindow } from "electron";
 import path from "node:path";
 import started from "electron-squirrel-startup";
 import { registerTokensIpc } from "@/ipc/tokens";
+import { registerBackupIpc } from "@/ipc/brk-ipc";
 import { registerAppConfigFileIpc } from "@/ipc/app-config-file";
 
 process.on("uncaughtException", (error) => {
@@ -50,6 +51,7 @@ app.whenReady().then(() => {
   // ipc handlers
   registerTokensIpc();
   registerAppConfigFileIpc();
+  registerBackupIpc();
 
   createWindow();
 

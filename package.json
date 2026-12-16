@@ -50,6 +50,7 @@
   },
   "dependencies": {
     "@lucide/vue": "^1.61.0",
+    "@noble/ciphers": "^2.5.0",
     "@serenity-kit/opaque": "^1.1.0",
     "@tailwindcss/vite": "^4.3.3",
     "@vee-validate/zod": "^4.15.1",
