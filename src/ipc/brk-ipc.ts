@@ -74,7 +74,7 @@ export function registerBackupIpc() {
         await saveBrk(brk);
         brk.fill(0);
       } catch {
-        throw new Error("Wrong recovery key"); // don't leak crypto details
+        throw new Error("Wrong recovery key");
       } finally {
         key.fill(0);
       }

@@ -59,6 +59,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/settings/backup-keys': RouteRecordInfo<
+      '/settings/backup-keys',
+      '/settings/backup-keys',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/settings/instance/add': RouteRecordInfo<
       '/settings/instance/add',
       '/settings/instance/add',
@@ -106,6 +113,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/register.vue': {
       routes:
         | '/register'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/settings/backup-keys.vue': {
+      routes:
+        | '/settings/backup-keys'
       views:
         | never
       pathParamNames:
